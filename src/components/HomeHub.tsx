@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { UI_TEXT } from '../i18n/translations'
 import type { ScreenId } from '../types'
 import { StickerArt } from './StickerArt'
+import brandIcon from '../assets/brand-icon.png'
 
 interface HomeHubProps {
   onOpenSettings: () => void
@@ -63,7 +64,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ onOpenSettings }) => {
       <header className="game-topbar">
         <div className="topbar-left">
           <div className="brand-pill">
-            <img src="./icon-192.png" alt="CeriaSpark" className="brand-icon" />
+            <img src={brandIcon} alt="CeriaSpark" className="brand-icon" />
             <div>
               <h1 className="brand-title">{t(UI_TEXT.appName)}</h1>
               <div className="brand-sub">
@@ -93,7 +94,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ onOpenSettings }) => {
               playTap()
               onOpenSettings()
             }}
-            aria-label={t(UI_TEXT.parentZone)}
+            aria-label={t(UI_TEXT.languageLabel)}
           >
             <span>{settings.language === 'ms' ? '🇲🇾 BM' : '🇬🇧 EN'}</span>
           </button>
