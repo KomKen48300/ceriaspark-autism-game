@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import {
   DEFAULT_SETTINGS,
@@ -8,6 +9,7 @@ import {
   type ScreenId,
 } from '../types'
 import { audioEngine } from '../utils/audio'
+import { checkGitHubApkUpdate, type ApkUpdateInfo } from '../utils/apkUpdater'
 import { pickText } from '../i18n/translations'
 
 const SETTINGS_KEY = 'ceriaspark_settings_v1'
@@ -73,11 +75,13 @@ interface AppContextValue {
   playNudge: () => void
   playPop: () => void
   playCelebration: () => void
-  // PWA Install & Auto-Update
+  // Platform, Install & Auto-Update (Native Android APK + Web PWA)
+  isNativeApk: boolean
   canInstall: boolean
   isInstalled: boolean
   triggerInstall: () => Promise<void>
   needRefresh: boolean
+  latestVersionAvailable: string | null
   offlineReady: boolean
   applyUpdate: () => void
   checkForUpdates: () => Promise<'checking' | 'up-to-date' | 'update-found'>
@@ -87,11 +91,16 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null)
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const isNativeApk = Capacitor.isNativePlatform()
+  const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'
+
   const [settings, setSettings] = useState<AppSettings>(loadSettings)
   const [progress, setProgress] = useState<DailyProgress>(loadProgress)
   const [screen, setScreen] = useState<ScreenId>('home')
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const [apkUpdate, setApkUpdate] = useState<ApkUpdateInfo | null>(null)
   const [isInstalled, setIsInstalled] = useState<boolean>(() => {
+    if (isNativeApk) return true
     if (typeof window === 'undefined') return false
     return (
       window.matchMedia('(display-mode: standalone)').matches ||
@@ -101,20 +110,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [swRegistration, setSwRegistration] = useState<ServiceWorkerRegistration | null>(null)
 
   const {
-    needRefresh: [needRefresh],
+    needRefresh: [swNeedRefresh],
     offlineReady: [offlineReady],
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_swUrl, registration) {
-      if (registration) {
+      if (registration && !isNativeApk) {
         setSwRegistration(registration)
-        // Check for updates automatically every 30 minutes when app is open
         window.setInterval(() => {
           registration.update().catch(() => {})
         }, 30 * 60 * 1000)
       }
     },
   })
+
+  // In Native Android APK, automatically check GitHub Releases for newer APK versions
+  useEffect(() => {
+    if (!isNativeApk) return
+    checkGitHubApkUpdate(appVersion).then((info) => {
+      if (info && info.hasUpdate) {
+        setApkUpdate(info)
+      }
+    })
+  }, [isNativeApk, appVersion])
 
   // Apply calm mode attribute & html lang
   useEffect(() => {
@@ -148,8 +166,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [settings.musicEnabled])
 
-  // Capture Android PWA install prompt
+  // Capture Android PWA install prompt when running in browser
   useEffect(() => {
+    if (isNativeApk) return
     const onBeforeInstall = (e: Event) => {
       e.preventDefault()
       setDeferredPrompt(e as BeforeInstallPromptEvent)
@@ -164,14 +183,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       window.removeEventListener('beforeinstallprompt', onBeforeInstall)
       window.removeEventListener('appinstalled', onInstalled)
     }
-  }, [])
+  }, [isNativeApk])
 
-  // Preload speech synthesis voices on Chrome/Android
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (!isNativeApk && typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.getVoices()
     }
-  }, [])
+  }, [isNativeApk])
 
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }))
@@ -250,12 +268,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [deferredPrompt])
 
   const applyUpdate = useCallback(() => {
+    if (isNativeApk && apkUpdate?.downloadUrl) {
+      window.open(apkUpdate.downloadUrl, '_system')
+      return
+    }
     updateServiceWorker(true)
-  }, [updateServiceWorker])
+  }, [isNativeApk, apkUpdate, updateServiceWorker])
 
   const checkForUpdates = useCallback(async (): Promise<
     'checking' | 'up-to-date' | 'update-found'
   > => {
+    if (isNativeApk) {
+      const info = await checkGitHubApkUpdate(appVersion)
+      if (info && info.hasUpdate) {
+        setApkUpdate(info)
+        return 'update-found'
+      }
+      return 'up-to-date'
+    }
+
     if (!swRegistration) return 'up-to-date'
     try {
       await swRegistration.update()
@@ -266,7 +297,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {
       return 'up-to-date'
     }
-  }, [swRegistration])
+  }, [isNativeApk, appVersion, swRegistration])
+
+  const needRefresh = isNativeApk ? Boolean(apkUpdate?.hasUpdate) : swNeedRefresh
 
   return (
     <AppContext.Provider
@@ -285,14 +318,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         playNudge,
         playPop,
         playCelebration,
-        canInstall: Boolean(deferredPrompt) && !isInstalled,
+        isNativeApk,
+        canInstall: !isNativeApk && Boolean(deferredPrompt) && !isInstalled,
         isInstalled,
         triggerInstall,
         needRefresh,
-        offlineReady,
+        latestVersionAvailable: apkUpdate?.hasUpdate ? apkUpdate.latestVersion : null,
+        offlineReady: isNativeApk ? true : offlineReady,
         applyUpdate,
         checkForUpdates,
-        appVersion: typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0',
+        appVersion,
       }}
     >
       {children}

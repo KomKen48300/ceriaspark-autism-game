@@ -10,7 +10,7 @@ import { DailySocialModule } from './modules/DailySocialModule'
 import { UI_TEXT } from './i18n/translations'
 
 const AppContent: React.FC = () => {
-  const { screen, needRefresh, applyUpdate, t } = useApp()
+  const { screen, needRefresh, latestVersionAvailable, applyUpdate, t } = useApp()
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
@@ -26,7 +26,10 @@ const AppContent: React.FC = () => {
 
       {needRefresh && (
         <div className="update-banner" role="status">
-          <span>{t(UI_TEXT.updateAvailableTitle)}</span>
+          <span>
+            {t(UI_TEXT.updateAvailableTitle)}
+            {latestVersionAvailable ? ` (v${latestVersionAvailable})` : ''}
+          </span>
           <button
             type="button"
             className="pill-btn amber"

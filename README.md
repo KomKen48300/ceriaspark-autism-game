@@ -1,34 +1,36 @@
 # CeriaSpark — Permainan Pendidikan Mesra Autisme (Umur 5–7 Tahun)
 
-Aplikasi permainan pendidikan **dwibahasa (Bahasa Melayu & Bahasa Inggeris)** berbentuk **PWA (Progressive Web App)** yang direka khas untuk anak *mild autism* berumur 5–7 tahun — diinspirasikan oleh prinsip pembelajaran mesra sensori, bebas tekanan masa, dan rutin berstruktur.
+Aplikasi permainan pendidikan **dwibahasa (Bahasa Melayu & Bahasa Inggeris)** untuk anak *mild autism* berumur 5–7 tahun — tersedia dalam **2 format** yang dibina dan dikemas kini automatik dari repositori GitHub ini:
+
+1. **Android APK Natif (GitHub Releases):** Fail `.apk` bertandatangan yang boleh dipasang terus di tablet/telefon Android, berfungsi 100% tanpa internet, dengan suara natif Android (*Text-to-Speech*) dan penyemak kemas kini automatik.
+2. **Web / PWA (GitHub Pages):** `https://komken48300.github.io/ceriaspark-autism-game/`
 
 ## 4 Modul Utama
 
-1. **Cantum Separuh (*Match the Halves*):** Seret (atau ketik) bahagian atas & bawah kenderaan, haiwan dan objek harian dengan sebutan kosa kata dan ganjaran belon interaktif.
+1. **Cantum Separuh (*Match the Halves*):** Seret atau ketik pasangan atas & bawah (Kenderaan, Haiwan & Benda), tanpa penalti bila salah, sebutan suara kosa kata, dan ganjaran letup belon.
 2. **Padanan Bayang (*Shadow Match*):** Padankan objek berwarna pada bayang dalam 3 suasana (*Bandar Ceria*, *Taman Permainan*, *Bilik Belajar*).
-3. **Soalan WH (*WH Questions*):** Soalan kefahaman **Apa, Di mana & Siapa** bersama maskot Panda, 3 pilihan besar, panduan visual lembut, dan pembelajaran tanpa penalti.
+3. **Soalan WH (*WH Questions*):** Soalan **Apa, Di mana & Siapa** bersama maskot Panda, 3 pilihan besar, panduan visual lembut, dan pembelajaran tanpa tekanan masa.
 4. **Aktiviti Harian & Cerita Sosial (*Daily Activities & Social Stories*):**
    - Rutin langkah demi langkah (*Memakai Kasut*, *Menggosok Gigi*, *Bersiap ke Sekolah*).
    - Cerita sosial interaktif dengan pilihan tindakan (*Menyambut Tetamu*, *Bergilir Bermain*, *Meminta Tolong*).
 
-## Ciri Mesra Sensori & Zon Ibu Bapa (*Parent Gate*)
+## Cara Pasang Fail `.apk` di Tablet / Telefon Android
 
-- **Parent Gate:** Tekan dan tahan 2 saat untuk membuka tetapan supaya anak tidak tertekan secara tidak sengaja.
-- **Tukar Bahasa Segera:** Bahasa Melayu (`BM`) ↔ English (`EN`) lengkap dengan suara panduan (*Web Speech API*).
-- **Kawalan Sensori:** Suara (perlahan/biasa), muzik kalimba tenang, kesan bunyi lembut, **Mod Tenang** (warna pastel lembut & kurangkan animasi), serta panduan visual selepas 6 saat.
-- **Tahap Kesukaran:** Mudah (3 pasangan) atau Standard (4 pasangan — umur 5–7 tahun).
+1. Buka halaman **Releases** repositori ini di tablet/telefon Android:
+   `https://github.com/KomKen48300/ceriaspark-autism-game/releases/latest`
+2. Muat turun fail **`CeriaSpark-latest.apk`** (atau `CeriaSpark-v1.0.0.apk`).
+3. Ketik fail `.apk` yang dimuat turun dan benarkan pemasangan (*Install from unknown apps* jika diminta kali pertama).
+4. Ikon **CeriaSpark** akan muncul di skrin utama Android dan berjalan dalam mod **landskap penuh**.
 
-## Cara Pasang Terus di Tablet / Telefon Android (Dengan Auto-Update!)
+## Bagaimana Auto-Update APK Berfungsi?
 
-1. Buka pautan live GitHub Pages di **Google Chrome** pada tablet/telefon Android:
-   `https://komken48300.github.io/ceriaspark-autism-game/`
-2. Tekan butang **"Pasang Aplikasi / Install App"** di bahagian atas skrin (atau menu Chrome `⋮` → **Install app / Add to Home screen**).
-3. Ikon **CeriaSpark** akan muncul di skrin utama Android dan dibuka secara skrin penuh (*fullscreen landscape*) serta **boleh dimainkan tanpa internet (*offline*)**.
-
-### Bagaimana Auto-Update Berfungsi?
-Setiap kali anda menambah permainan baharu, menukar tahap, atau menaikkan versi di `package.json` dan `git push` ke branch `main`:
-1. **GitHub Actions** secara automatik membina versi baharu dan menerbitkannya ke GitHub Pages.
-2. Apabila tablet/telefon Android membuka aplikasi sambil bersambung ke internet, **Service Worker** mengesan versi baharu secara automatik, memuat turun di latar belakang, dan memaparkan notifikasi **"Versi baharu tersedia! / Kemas Kini Sekarang"** (atau ibu bapa boleh tekan **Semak Kemas Kini** dalam Tetapan Ibu Bapa).
+1. Apabila anda menambah permainan/soalan baharu (contohnya dalam `src/data/gameData.ts`), **naikkan nombor versi** di `package.json` (contoh: `1.0.0` → `1.1.0`) dan `git push` ke branch `main`.
+2. **GitHub Actions** (`.github/workflows/build-apk.yml`) akan secara automatik:
+   - Membina aplikasi dan menyelaraskan Capacitor Android.
+   - Menaikkan `versionCode` & `versionName` Android secara automatik.
+   - Menandatangani `.apk` menggunakan kunci pelepasan (*release keystore*) yang sama supaya kemas kini boleh dipasang terus tanpa perlu *uninstall*.
+   - Menerbitkan fail `.apk` baharu ke **GitHub Releases**.
+3. Di dalam aplikasi APK pada tablet Android, CeriaSpark secara automatik menyemak GitHub Releases apabila dibuka (atau tekan **Semak Kemas Kini** dalam **Tetapan Ibu Bapa**). Apabila versi baharu dikesan, butang **"Kemas Kini Sekarang"** akan muncul untuk memuat turun dan memasang versi terkini terus ke atas versi lama (semua bintang & tetapan anak kekal tersimpan!).
 
 ## Pembangunan Tempatan
 
@@ -36,6 +38,5 @@ Setiap kali anda menambah permainan baharu, menukar tahap, atau menaikkan versi 
 npm install
 npm run dev
 npm run build
+npx cap sync android
 ```
-
-Untuk menambah objek, soalan WH, rutin harian, atau cerita sosial baharu, sunting fail `src/data/gameData.ts` dan naikkan nombor versi dalam `package.json`.

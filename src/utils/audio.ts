@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core'
+import { TextToSpeech } from '@capacitor-community/text-to-speech'
 import type { Language, SpeechRate } from '../types'
 
 class AudioEngine {
@@ -61,7 +63,6 @@ class AudioEngine {
 
   public playMatchChime(enabled: boolean) {
     if (!enabled) return
-    // Gentle warm C major pentatonic bell triad
     this.playTone(523.25, 0.24, 'triangle', 0.11, 0)
     this.playTone(659.25, 0.26, 'triangle', 0.11, 0.09)
     this.playTone(783.99, 0.38, 'sine', 0.12, 0.18)
@@ -69,7 +70,6 @@ class AudioEngine {
 
   public playGentleNudge(enabled: boolean) {
     if (!enabled) return
-    // Soft low wooden note — never harsh or alarming
     this.playTone(260, 0.16, 'sine', 0.06, 0)
     this.playTone(230, 0.18, 'sine', 0.05, 0.09)
   }
@@ -94,7 +94,6 @@ class AudioEngine {
 
   public playCelebration(enabled: boolean) {
     if (!enabled) return
-    // Calm ascending pentatonic chime celebration
     const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5]
     notes.forEach((n, i) => {
       this.playTone(n, 0.35, 'triangle', 0.1, i * 0.09)
@@ -109,7 +108,6 @@ class AudioEngine {
     if (this.musicPlaying) return
     this.musicPlaying = true
 
-    // Soft kalimba-like pentatonic lullaby pattern (C4, D4, E4, G4, A4, C5)
     const melody = [
       261.63, 329.63, 392.0, 329.63,
       293.66, 392.0, 440.0, 392.0,
@@ -141,7 +139,26 @@ class AudioEngine {
   }
 
   public speak(text: string, lang: Language, rate: SpeechRate, enabled: boolean) {
-    if (!enabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    if (!enabled || typeof window === 'undefined') return
+
+    // Use Android native Text-To-Speech engine inside the APK for reliable offline BM/EN voice
+    if (Capacitor.isNativePlatform()) {
+      TextToSpeech.stop()
+        .catch(() => {})
+        .finally(() => {
+          TextToSpeech.speak({
+            text,
+            lang: lang === 'ms' ? 'ms-MY' : 'en-US',
+            rate: rate === 'slow' ? 0.85 : 1.0,
+            pitch: 1.04,
+            volume: 1.0,
+            category: 'ambient',
+          }).catch(() => {})
+        })
+      return
+    }
+
+    if (!('speechSynthesis' in window)) return
     try {
       window.speechSynthesis.cancel()
       const utterance = new SpeechSynthesisUtterance(text)
@@ -156,8 +173,9 @@ class AudioEngine {
       } else {
         utterance.lang = 'en-US'
         const preferred =
-          voices.find((v) => v.lang.toLowerCase() === 'en-us' && /natural|google|samantha/i.test(v.name)) ||
-          voices.find((v) => v.lang.toLowerCase().startsWith('en'))
+          voices.find(
+            (v) => v.lang.toLowerCase() === 'en-us' && /natural|google|samantha/i.test(v.name)
+          ) || voices.find((v) => v.lang.toLowerCase().startsWith('en'))
         if (preferred) utterance.voice = preferred
       }
 
@@ -166,11 +184,15 @@ class AudioEngine {
       utterance.volume = 0.95
       window.speechSynthesis.speak(utterance)
     } catch {
-      // Ignore synthesis errors gracefully on unsupported browsers
+      // Ignore synthesis errors gracefully
     }
   }
 
   public stopSpeech() {
+    if (Capacitor.isNativePlatform()) {
+      TextToSpeech.stop().catch(() => {})
+      return
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel()
     }
