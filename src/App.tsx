@@ -7,6 +7,9 @@ import { MatchHalvesGame } from './modules/MatchHalvesGame'
 import { ShadowMatchGame } from './modules/ShadowMatchGame'
 import { WHQuestionsGame } from './modules/WHQuestionsGame'
 import { DailySocialModule } from './modules/DailySocialModule'
+import { SortingGame } from './modules/SortingGame'
+import { EmotionExplorerGame } from './modules/EmotionExplorerGame'
+import { PatternTrainGame } from './modules/PatternTrainGame'
 import { UI_TEXT } from './i18n/translations'
 
 const AppContent: React.FC = () => {
@@ -21,6 +24,9 @@ const AppContent: React.FC = () => {
       {screen === 'wh' && <WHQuestionsGame />}
       {screen === 'daily' && <DailySocialModule initialTab="daily" />}
       {screen === 'social' && <DailySocialModule initialTab="social" />}
+      {screen === 'sorting' && <SortingGame />}
+      {screen === 'emotions' && <EmotionExplorerGame />}
+      {screen === 'patterns' && <PatternTrainGame />}
 
       <ParentSettingsModal isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} />
 

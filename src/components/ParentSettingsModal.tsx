@@ -279,7 +279,7 @@ export const ParentSettingsModal: React.FC<ParentSettingsModalProps> = ({ isOpen
 
                 <div className="setting-row">
                   <span className="setting-label">{t(UI_TEXT.missionsCompletedToday)}</span>
-                  <strong>{progress.completedMissions.length} / 4</strong>
+                  <strong>{progress.completedMissions.length} / 7</strong>
                 </div>
 
                 <div className="setting-row">

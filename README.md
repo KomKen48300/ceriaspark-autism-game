@@ -5,12 +5,15 @@ Aplikasi permainan pendidikan **dwibahasa (Bahasa Melayu & Bahasa Inggeris)** un
 1. **Android APK Natif (GitHub Releases):** Fail `.apk` bertandatangan yang boleh dipasang terus di tablet/telefon Android, berfungsi 100% tanpa internet, dengan suara natif Android (*Text-to-Speech*) dan penyemak kemas kini automatik.
 2. **Web / PWA (GitHub Pages):** `https://komken48300.github.io/ceriaspark-autism-game/`
 
-## 4 Modul Utama
+## 7 Modul Permainan Utama
 
 1. **Cantum Separuh (*Match the Halves*):** Seret atau ketik pasangan atas & bawah (Kenderaan, Haiwan & Benda), tanpa penalti bila salah, sebutan suara kosa kata, dan ganjaran letup belon.
 2. **Padanan Bayang (*Shadow Match*):** Padankan objek berwarna pada bayang dalam 3 suasana (*Bandar Ceria*, *Taman Permainan*, *Bilik Belajar*).
 3. **Soalan WH (*WH Questions*):** Soalan **Apa, Di mana & Siapa** bersama maskot Panda, 3 pilihan besar, panduan visual lembut, dan pembelajaran tanpa tekanan masa.
-4. **Aktiviti Harian & Cerita Sosial (*Daily Activities & Social Stories*):**
+4. **Asing & Susun (*Sort & Group*):** Mengelaskan objek ke bakul kategori (*Darat & Udara*, *Haiwan & Makanan*, *Sekolah & Rumah*).
+5. **Kenal Emosi (*Emotion Explorer*):** Mengenal 6 ekspresi muka (*Gembira, Sedih, Marah, Takut, Terkejut, Tenang*) serta situasi harian dengan panduan menenangkan diri.
+6. **Corak & Nombor (*Patterns & Numbers*):** Kereta api corak gambar (`ABAB`, `AABB`, `ABC`) dan urutan nombor (1–10, gandaan 2, kira undur).
+7. **Aktiviti Harian & Cerita Sosial (*Daily Activities & Social Stories*):**
    - Rutin langkah demi langkah (*Memakai Kasut*, *Menggosok Gigi*, *Bersiap ke Sekolah*).
    - Cerita sosial interaktif dengan pilihan tindakan (*Menyambut Tetamu*, *Bergilir Bermain*, *Meminta Tolong*).
 

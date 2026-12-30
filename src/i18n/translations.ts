@@ -12,8 +12,8 @@ export const UI_TEXT = {
   },
   todaysGames: { ms: 'Misi Hari Ini', en: "Today's Games" },
   todaysHint: {
-    ms: 'Selesaikan 4 misi kecil hari ini mengikut urutan!',
-    en: 'Finish 4 fun missions in order today!',
+    ms: 'Selesaikan 5 misi kecil hari ini mengikut urutan!',
+    en: 'Finish 5 fun missions in order today!',
   },
   startNextMission: { ms: 'Mula Misi', en: 'Play Next' },
   allMissionsDone: {
@@ -56,6 +56,33 @@ export const UI_TEXT = {
   modRoutineSocialDesc: {
     ms: 'Langkah harian & cerita sosial interaktif',
     en: 'Daily steps & interactive social stories',
+  },
+  modSortingTitle: { ms: 'Asing & Susun', en: 'Sort & Group' },
+  modSortingDesc: {
+    ms: 'Asingkan objek ke bakul kategori yang betul',
+    en: 'Sort objects into the right category basket',
+  },
+  modEmotionsTitle: { ms: 'Kenal Emosi', en: 'Emotion Explorer' },
+  modEmotionsDesc: {
+    ms: 'Kenali mimik muka & perasaan harian',
+    en: 'Recognize facial expressions & feelings',
+  },
+  modPatternsTitle: { ms: 'Corak & Nombor', en: 'Patterns & Numbers' },
+  modPatternsDesc: {
+    ms: 'Lengkapkan kereta api corak & urutan nombor',
+    en: 'Complete the pattern & number train',
+  },
+  sortingInstruction: {
+    ms: 'Seret atau ketik objek untuk masuk ke bakul yang betul!',
+    en: 'Drag or tap each item to put it in the right basket!',
+  },
+  emotionsModeFace: { ms: 'Kenal Muka', en: 'Find the Face' },
+  emotionsModeStory: { ms: 'Situasi Harian', en: 'Daily Feelings' },
+  patternsModeVisual: { ms: 'Corak Gambar', en: 'Picture Patterns' },
+  patternsModeNumbers: { ms: 'Urutan Nombor', en: 'Number Train' },
+  patternsQuestion: {
+    ms: 'Apakah yang sepatutnya diletakkan pada gerabak tanda soal (?)?',
+    en: 'What comes next in the question mark (?) train car?',
   },
 
   // Common Game Controls

@@ -34,6 +34,12 @@ export type ArtId =
   | 'hospital'
   | 'shoes'
   | 'waterbottle'
+  | 'banana'
+  | 'carrot'
+  | 'fish'
+  | 'dog'
+  | 'star'
+  | 'sun'
 
 interface StickerArtProps {
   id: ArtId
@@ -590,6 +596,104 @@ function renderArtwork(id: ArtId, mood: 'normal' | 'happy' = 'normal') {
           <rect x="48" y="14" width="24" height="14" rx="4" fill="#f7b83c" stroke="#2c3e50" strokeWidth="3" />
           <rect x="38" y="28" width="44" height="74" rx="14" fill="#52b2e8" stroke="#2c3e50" strokeWidth="3.5" />
           <rect x="44" y="48" width="32" height="24" rx="6" fill="#d9f3ff" />
+        </g>
+      )
+
+    case 'banana':
+      return (
+        <g>
+          <path
+            d="M28 84 C54 102 96 76 94 28 C88 22 82 24 80 30 C76 62 50 76 28 74 C22 74 22 80 28 84 Z"
+            fill="#ffe05d"
+            stroke="#2c3e50"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path d="M84 26 L92 18" stroke="#85583a" strokeWidth="5" strokeLinecap="round" />
+        </g>
+      )
+
+    case 'carrot':
+      return (
+        <g>
+          <path d="M68 34 Q82 14 96 22" fill="none" stroke="#58b962" strokeWidth="7" strokeLinecap="round" />
+          <path d="M64 36 Q66 12 78 14" fill="none" stroke="#459e4f" strokeWidth="7" strokeLinecap="round" />
+          <path d="M72 40 Q94 34 100 44" fill="none" stroke="#58b962" strokeWidth="7" strokeLinecap="round" />
+          <path
+            d="M52 34 C66 26 84 44 76 58 L32 98 C24 104 16 96 22 88 Z"
+            fill="#f78b36"
+            stroke="#2c3e50"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <line x1="48" y1="52" x2="60" y2="62" stroke="#d46b1c" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="36" y1="68" x2="46" y2="76" stroke="#d46b1c" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      )
+
+    case 'fish':
+      return (
+        <g>
+          <polygon points="84,60 108,36 108,84" fill="#46a8e8" stroke="#2c3e50" strokeWidth="3.5" strokeLinejoin="round" />
+          <ellipse cx="56" cy="60" rx="36" ry="26" fill="#5cc2f2" stroke="#2c3e50" strokeWidth="3.5" />
+          <path d="M46 35 Q60 18 72 36" fill="#ffd166" stroke="#2c3e50" strokeWidth="3" />
+          <circle cx="38" cy="54" r="5" fill="#ffffff" stroke="#2c3e50" strokeWidth="2.5" />
+          <circle cx="37" cy="54" r="2.2" fill="#2c3e50" />
+          <path d="M24 66 Q32 72 40 66" fill="none" stroke="#2c3e50" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      )
+
+    case 'dog':
+      return (
+        <g>
+          {/* Ears */}
+          <ellipse cx="26" cy="54" rx="12" ry="22" transform="rotate(14 26 54)" fill="#a87046" stroke="#2c3e50" strokeWidth="3.5" />
+          <ellipse cx="94" cy="54" rx="12" ry="22" transform="rotate(-14 94 54)" fill="#a87046" stroke="#2c3e50" strokeWidth="3.5" />
+          {/* Body */}
+          <ellipse cx="60" cy="88" rx="26" ry="20" fill="#d9a16c" stroke="#2c3e50" strokeWidth="3.5" />
+          {/* Head */}
+          <circle cx="60" cy="52" r="28" fill="#d9a16c" stroke="#2c3e50" strokeWidth="3.5" />
+          <ellipse cx="60" cy="62" rx="15" ry="11" fill="#f7e2c6" />
+          <circle cx="48" cy="48" r="4" fill="#2c3e50" />
+          <circle cx="72" cy="48" r="4" fill="#2c3e50" />
+          <ellipse cx="60" cy="58" rx="6" ry="4.5" fill="#2c3e50" />
+          <path d="M52 66 Q60 72 68 66" fill="none" stroke="#2c3e50" strokeWidth="2.8" strokeLinecap="round" />
+        </g>
+      )
+
+    case 'star':
+      return (
+        <g>
+          <polygon
+            points="60,14 73,42 104,46 81,67 87,98 60,83 33,98 39,67 16,46 47,42"
+            fill="#ffd659"
+            stroke="#2c3e50"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="51" cy="58" r="3.5" fill="#2c3e50" />
+          <circle cx="69" cy="58" r="3.5" fill="#2c3e50" />
+          <path d="M53 68 Q60 74 67 68" fill="none" stroke="#2c3e50" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      )
+
+    case 'sun':
+      return (
+        <g>
+          <g stroke="#f7a828" strokeWidth="6" strokeLinecap="round">
+            <line x1="60" y1="10" x2="60" y2="22" />
+            <line x1="60" y1="98" x2="60" y2="110" />
+            <line x1="10" y1="60" x2="22" y2="60" />
+            <line x1="98" y1="60" x2="110" y2="60" />
+            <line x1="25" y1="25" x2="34" y2="34" />
+            <line x1="86" y1="86" x2="95" y2="95" />
+            <line x1="95" y1="25" x2="86" y2="34" />
+            <line x1="34" y1="86" x2="25" y2="95" />
+          </g>
+          <circle cx="60" cy="60" r="28" fill="#ffda59" stroke="#2c3e50" strokeWidth="3.5" />
+          <circle cx="51" cy="57" r="3.2" fill="#2c3e50" />
+          <circle cx="69" cy="57" r="3.2" fill="#2c3e50" />
+          <path d="M52 67 Q60 74 68 67" fill="none" stroke="#2c3e50" strokeWidth="3" strokeLinecap="round" />
         </g>
       )
   }

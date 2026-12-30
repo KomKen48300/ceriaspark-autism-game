@@ -1,6 +1,15 @@
 export type Language = 'ms' | 'en'
 
-export type ScreenId = 'home' | 'halves' | 'shadow' | 'wh' | 'daily' | 'social'
+export type ScreenId =
+  | 'home'
+  | 'halves'
+  | 'shadow'
+  | 'wh'
+  | 'daily'
+  | 'social'
+  | 'sorting'
+  | 'emotions'
+  | 'patterns'
 
 export type Difficulty = 'easy' | 'standard'
 
